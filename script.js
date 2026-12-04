@@ -46,4 +46,54 @@ localStorage.setItem("workouts", JSON.stringify(workouts));
 message.textContent = "Workout saved successfully!";
 
 workoutForm.reset();
+displayWorkouts();
 });
+
+function displayWorkouts() {
+    const workoutList = document.getElementById("workoutList");
+
+    workoutList.innerHTML = "";
+
+    if (workouts.length === 0) {
+        workoutList.textContent = "No workouts recorded yet.";
+        return;
+    }
+
+    workouts.forEach(function(workout) {
+        const workoutCard = document.createElement("div");
+        workoutCard.className = "workout-card";
+
+        const name = document.createElement("h3");
+        name.textContent = workout.exerciseName;
+
+        const type = document.createElement("p");
+        type.textContent = "Type: " + workout.workoutType;
+
+        const date = document.createElement("p");
+        date.textContent = "Date: " + workout.date;
+
+        const duration = document.createElement("p");
+        duration.textContent = "Duration: " + workout.duration + " minutes";
+
+        const sets = document.createElement("p");
+        sets.textContent = "Sets: " + workout.sets;
+
+        const reps = document.createElement("p");
+        reps.textContent = "Repetitions: " + workout.repetitions;
+
+        const weight = document.createElement("p");
+        weight.textContent = "Weight: " + workout.weight + " lbs";
+
+        workoutCard.appendChild(name);
+        workoutCard.appendChild(type);
+        workoutCard.appendChild(date);
+        workoutCard.appendChild(duration);
+        workoutCard.appendChild(sets);
+        workoutCard.appendChild(reps);
+        workoutCard.appendChild(weight);
+
+        workoutList.appendChild(workoutCard);
+    });
+}
+
+displayWorkouts();
