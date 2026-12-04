@@ -1,0 +1,112 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #181818;
+    color: #ffffff;
+    margin: 0;
+}
+
+header {
+    background-color: #0d0d0d;
+    text-align: center;
+    padding: 30px;
+    border-bottom: 4px solid #ff6b21;
+}
+
+header h1 {
+    color: #ff6b21;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+header p {
+    color: #b5b5b5;
+}
+
+main {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+section {
+    background-color: #262626;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1px solid #484848;
+}
+
+h2 {
+    color: #ffffff;
+    margin-top: 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,
+select {
+    background-color: #333333;
+    color: #ffffff;
+    border: 1px solid #484848;
+    border-radius: 5px;
+    padding: 12px;
+    margin-bottom: 15px;
+    font-size: 16px;
+    color-scheme: dark;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #ff6b21;
+}
+
+button {
+    background-color: #ff6b21;
+    color: #181818;
+    border: none;
+    border-radius: 5px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e85b10;
+}
+
+.workout-card {
+    background-color: #333333;
+    border: 1px solid #484848;
+    border-left: 4px solid #ff6b21;
+    border-radius: 5px;
+    padding: 16px;
+    margin-bottom: 15px;
+}
+
+.workout-card h3 {
+    color: #ff6b21;
+    margin-top: 0;
+}
+
+.workout-card p {
+    margin: 6px 0;
+    color: #b5b5b5;
+}
+
+#message {
+    color: #ff6b21;
+    font-weight: bold;
+}
