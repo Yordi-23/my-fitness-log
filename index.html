@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Fitness Log</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>My Fitness Log</h1>
+        <p>Record and keep track of your workouts.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Add Workout</h2>
+
+            <form id="workoutForm">
+                <label for="exerciseName">Exercise Name:</label>
+                <input type="text" id="exerciseName" required>
+
+                <label for="workoutType">Workout Type:</label>
+                <select id="workoutType" required>
+                    <option value="">Select workout type</option>
+                    <option value="Strength Training">Strength Training</option>
+                    <option value="Cardio">Cardio</option>
+                    <option value="Flexibility">Flexibility</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="date">Date:</label>
+                <input type="date" id="date" required>
+
+                <label for="duration">Duration (minutes):</label>
+                <input type="number" id="duration" min="1" required>
+
+                <label for="sets">Sets:</label>
+                <input type="number" id="sets" min="0" value="0" required>
+
+                <label for="repetitions">Repetitions:</label>
+                <input type="number" id="repetitions" min="0" value="0" required>
+
+                <label for="weight">Weight (lbs):</label>
+                <input type="number" id="weight" min="0" step="any" value="0" required>
+
+                <button type="submit">Add Workout</button>
+
+                <p id="message" role="status"></p>
+            </form>
+        </section>
+
+        <section>
+            <h2>Workout List</h2>
+            <div id="workoutList">
+                <p>No workouts recorded yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
