@@ -1,5 +1,6 @@
 const workoutForm = document.getElementById("workoutForm");
 const message = document.getElementById("message");
+let workouts = JSON.parse(localStorage.getItem("workouts")) || [];
 
 workoutForm.addEventListener("submit", function(event) {
     event.preventDefault();
@@ -27,5 +28,22 @@ workoutForm.addEventListener("submit", function(event) {
         return;
     }
 
-    message.textContent = "Workout information is valid.";
+    const workout = {
+    id: Date.now(),
+    exerciseName: exerciseName,
+    workoutType: workoutType,
+    date: date,
+    duration: duration,
+    sets: sets,
+    repetitions: repetitions,
+    weight: weight
+};
+
+workouts.push(workout);
+
+localStorage.setItem("workouts", JSON.stringify(workouts));
+
+message.textContent = "Workout saved successfully!";
+
+workoutForm.reset();
 });
