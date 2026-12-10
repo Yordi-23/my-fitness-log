@@ -1,0 +1,12 @@
+{
+    "name": "my-fitness-log",
+    "version": "2.0.0",
+    "description": "A simple workout tracking application",
+    "type": "module",
+    "scripts": {
+        "test": "node --test"
+    },
+    "engines": {
+        "node": ">=22"
+    }
+}
