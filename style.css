@@ -110,3 +110,24 @@ button:hover {
     color: #ff6b21;
     font-weight: bold;
 }
+
+.edit-button {
+    background-color: #ff6b21;
+    color: #181818;
+    padding: 10px 20px;
+    margin-top: 12px;
+}
+
+.edit-button:hover {
+    background-color: #e85b10;
+}
+
+#cancelButton {
+    background-color: #484848;
+    color: white;
+    margin-top: 10px;
+}
+
+#cancelButton:hover {
+    background-color: #606060;
+}
