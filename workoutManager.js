@@ -26,4 +26,29 @@ export class WorkoutManager {
 
         return newWorkout;
     }
+
+    updateWorkout(id, updatedWorkout) {
+
+    validateWorkout(updatedWorkout);
+
+    const workouts = this.getWorkouts();
+
+    const index = workouts.findIndex(
+        workout => workout.id === id
+    );
+
+    if (index === -1) {
+        throw new Error("Workout not found.");
+    }
+
+    workouts[index] = {
+        ...workouts[index],
+        ...updatedWorkout,
+        id: id
+    };
+
+    this.storage.save(workouts);
+
+    return workouts[index];
+}
 }

@@ -6,6 +6,11 @@ const manager = new WorkoutManager(storage);
 
 const workoutForm = document.getElementById("workoutForm");
 const message = document.getElementById("message");
+const formTitle = document.getElementById("formTitle");
+const submitButton = document.getElementById("submitButton");
+const cancelButton = document.getElementById("cancelButton");
+
+let editingId = null;
 
 function getFormData() {
     return {
@@ -33,20 +38,34 @@ function getFormData() {
 }
 
 workoutForm.addEventListener("submit", function(event) {
+
     event.preventDefault();
 
     try {
+
         const workout = getFormData();
 
-        manager.addWorkout(workout);
+        if (editingId === null) {
 
-        message.textContent = "Workout saved successfully!";
+            manager.addWorkout(workout);
 
-        workoutForm.reset();
+            message.textContent =
+                "Workout saved successfully!";
+
+        } else {
+
+            manager.updateWorkout(editingId, workout);
+
+            message.textContent =
+                "Workout updated successfully!";
+        }
+
+        resetForm();
 
         displayWorkouts();
 
     } catch (error) {
+
         message.textContent = error.message;
     }
 });
@@ -92,8 +111,73 @@ function displayWorkouts() {
             workoutCard.appendChild(paragraph);
         });
 
+        const  editButton = document.createElement("button");
+
+        editButton.textContent = "Edit";
+        editButton.className = "edit-button";
+
+        editButton.addEventListener("click", function() {
+
+            editWorkout(workout);
+        });
+
+        workoutCard.appendChild(editButton);
+        
         workoutList.appendChild(workoutCard);
     });
 }
 
+function editWorkout(workout) {
+
+    editingId = workout.id;
+
+    document.getElementById("exerciseName").value =
+        workout.exerciseName;
+
+    document.getElementById("workoutType").value =
+        workout.workoutType;
+
+    document.getElementById("date").value =
+        workout.date;
+
+    document.getElementById("duration").value =
+        workout.duration;
+
+    document.getElementById("sets").value =
+        workout.sets;
+
+    document.getElementById("repetitions").value =
+        workout.repetitions;
+
+    document.getElementById("weight").value =
+        workout.weight;
+
+    formTitle.textContent = "Edit Workout";
+    submitButton.textContent = "Save Changes";
+    cancelButton.hidden = false;
+
+    message.textContent = "";
+
+    workoutForm.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function resetForm() {
+
+    editingId = null;
+
+    workoutForm.reset();
+
+    formTitle.textContent = "Add Workout";
+    submitButton.textContent = "Add Workout";
+    cancelButton.hidden = true;
+}
+
+cancelButton.addEventListener("click", function() {
+
+    resetForm();
+
+    message.textContent = "Editing canceled.";
+});
 displayWorkouts();
