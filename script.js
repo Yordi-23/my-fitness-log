@@ -121,10 +121,20 @@ function displayWorkouts() {
             editWorkout(workout);
         });
 
-        workoutCard.appendChild(editButton);
-        
-        workoutList.appendChild(workoutCard);
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-button";
+
+        deleteButton.addEventListener("click", function() {
+            deleteWorkout(workout);
     });
+
+        workoutCard.appendChild(editButton);
+        workoutCard.appendChild(deleteButton);
+
+        workoutList.appendChild(workoutCard);
+});
 }
 
 function editWorkout(workout) {
@@ -174,6 +184,35 @@ function resetForm() {
     cancelButton.hidden = true;
 }
 
+function deleteWorkout(workout) {
+
+    const confirmed = window.confirm(
+        "Are you sure you want to delete " +
+        workout.exerciseName + "?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        manager.deleteWorkout(workout.id);
+
+        if (editingId === workout.id) {
+            resetForm();
+        }
+
+        message.textContent =
+            "Workout deleted successfully!";
+
+        displayWorkouts();
+
+    } catch (error) {
+
+        message.textContent = error.message;
+    }
+}
 cancelButton.addEventListener("click", function() {
 
     resetForm();

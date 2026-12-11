@@ -51,4 +51,21 @@ export class WorkoutManager {
 
     return workouts[index];
 }
+
+deleteWorkout(id) {
+
+    const workouts = this.getWorkouts();
+
+    const index = workouts.findIndex(
+        workout => workout.id === id
+    );
+
+    if (index === -1) {
+        throw new Error("Workout not found.");
+    }
+
+    workouts.splice(index, 1);
+
+    this.storage.save(workouts);
+}
 }

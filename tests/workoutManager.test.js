@@ -131,3 +131,114 @@ test("Preserve other workouts when editing", () => {
 
     assert.deepEqual(manager.getWorkouts()[1], second);
 });
+
+test("Delete an existing workout", () => {
+
+    const manager = createManager();
+
+    const workout = manager.addWorkout(validWorkout);
+
+    manager.deleteWorkout(workout.id);
+
+    assert.equal(manager.getWorkouts().length, 0);
+});
+
+test("Reject deletion of a nonexistent workout", () => {
+
+    const manager = createManager();
+
+    const workout = manager.addWorkout(validWorkout);
+
+    assert.throws(() => {
+
+        manager.deleteWorkout("invalid-id");
+
+    }, /Workout not found/);
+
+    assert.deepEqual(manager.getWorkouts(), [workout]);
+});
+
+test("Deleting one workout preserves other workouts", () => {
+
+    const manager = createManager();
+
+    const first = manager.addWorkout(validWorkout);
+
+    const second = manager.addWorkout({
+        ...validWorkout,
+        exerciseName: "Squat"
+    });
+
+    manager.deleteWorkout(first.id);
+
+    assert.deepEqual(manager.getWorkouts(), [second]);
+});
+
+test("Delete all workout records", () => {
+
+    const manager = createManager();
+
+    const first = manager.addWorkout(validWorkout);
+
+    const second = manager.addWorkout({
+        ...validWorkout,
+        exerciseName: "Treadmill"
+    });
+
+    manager.deleteWorkout(first.id);
+    manager.deleteWorkout(second.id);
+
+    assert.deepEqual(manager.getWorkouts(), []);
+});
+
+test("Deleted workouts remain removed after reloading", () => {
+
+    let records = [];
+
+    const storage = {
+        load: () => structuredClone(records),
+
+        save: (workouts) => {
+            records = structuredClone(workouts);
+        }
+    };
+
+    const manager = new WorkoutManager(storage);
+
+    const workout = manager.addWorkout(validWorkout);
+
+    manager.deleteWorkout(workout.id);
+
+    const reopenedManager = new WorkoutManager(storage);
+
+    assert.deepEqual(reopenedManager.getWorkouts(), []);
+});
+
+test("Edited workouts remain updated after reloading", () => {
+
+    let records = [];
+
+    const storage = {
+        load: () => structuredClone(records),
+
+        save: (workouts) => {
+            records = structuredClone(workouts);
+        }
+    };
+
+    const manager = new WorkoutManager(storage);
+
+    const workout = manager.addWorkout(validWorkout);
+
+    manager.updateWorkout(workout.id, {
+        ...validWorkout,
+        weight: 185
+    });
+
+    const reopenedManager = new WorkoutManager(storage);
+
+    assert.equal(
+        reopenedManager.getWorkouts()[0].weight,
+        185
+    );
+});
